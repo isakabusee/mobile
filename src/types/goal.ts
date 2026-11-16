@@ -12,7 +12,7 @@ export interface Goal {
   description?: string;
   category: GoalCategory;
   progress: number;
-  deadline: string;
+  deadline?: string;
   status: "active" | "completed" | "paused";
 }
 
@@ -20,5 +20,5 @@ export interface GoalFormData {
   title: string;
   description?: string;
   category: GoalCategory;
-  deadline: string;
+  deadline?: string;
 }

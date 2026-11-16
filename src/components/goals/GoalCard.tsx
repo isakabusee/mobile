@@ -38,7 +38,9 @@ const GoalCard: React.FC<GoalCardProps> = ({ goal }) => {
       </View>
 
       <Text style={styles.deadline}>
-        Deadline: {new Date(goal.deadline).toLocaleDateString()}
+        {goal.deadline
+          ? `Deadline: ${new Date(goal.deadline).toLocaleDateString()}`
+          : "No deadline set"}
       </Text>
     </View>
   );

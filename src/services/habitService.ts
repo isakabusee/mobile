@@ -48,3 +48,25 @@ export const deleteHabit = async (
     token,
   });
 };
+
+export async function setHabitCompletion(
+  id: string,
+  token: string,
+  dayKey: string,
+  completed: boolean
+): Promise<void> {
+  const endpoint = `/habit-logs/${id}/complete`;
+  if (completed) {
+    await apiRequest<void>(`${endpoint}?date=${encodeURIComponent(dayKey)}`, {
+      method: "DELETE",
+      token,
+    });
+    return;
+  }
+
+  await apiRequest(endpoint, {
+    method: "POST",
+    token,
+    body: JSON.stringify({ dayKey }),
+  });
+}

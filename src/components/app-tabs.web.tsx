@@ -7,15 +7,37 @@ import {
   TabListProps,
 } from 'expo-router/ui';
 import { SymbolView } from 'expo-symbols';
-import { Pressable, useColorScheme, View, StyleSheet } from 'react-native';
+import {
+  ActivityIndicator,
+  Pressable,
+  useColorScheme,
+  View,
+  StyleSheet,
+} from 'react-native';
 
 import { Colors, MaxContentWidth, Spacing } from '@/constants/theme';
+import { useAuth } from '@/providers/AuthProvider';
+import AuthScreen from '@/screens/AuthScreen';
 
 import { ExternalLink } from './external-link';
 import { ThemedText } from './themed-text';
 import { ThemedView } from './themed-view';
 
 export default function AppTabs() {
+  const { token, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <View style={styles.loading}>
+        <ActivityIndicator color="#6366F1" />
+      </View>
+    );
+  }
+
+  if (!token) {
+    return <AuthScreen />;
+  }
+
   return (
     <Tabs>
       <TabSlot style={{ height: '100%' }} />
@@ -25,7 +47,7 @@ export default function AppTabs() {
             <TabButton>Home</TabButton>
           </TabTrigger>
           <TabTrigger name="explore" href="/explore" asChild>
-            <TabButton>Explore</TabButton>
+            <TabButton>Coach</TabButton>
           </TabTrigger>
         </CustomTabList>
       </TabList>
@@ -33,7 +55,12 @@ export default function AppTabs() {
   );
 }
 
-export function TabButton({ children, isFocused, ...props }: TabTriggerSlotProps) {
+export function TabButton({
+  children,
+  isFocused,
+  ref: _ref,
+  ...props
+}: TabTriggerSlotProps) {
   return (
     <Pressable {...props} style={({ pressed }) => pressed && styles.pressed}>
       <ThemedView
@@ -76,6 +103,12 @@ export function CustomTabList(props: TabListProps) {
 }
 
 const styles = StyleSheet.create({
+  loading: {
+    alignItems: 'center',
+    backgroundColor: '#F8FAFC',
+    flex: 1,
+    justifyContent: 'center',
+  },
   tabListContainer: {
     position: 'absolute',
     width: '100%',
