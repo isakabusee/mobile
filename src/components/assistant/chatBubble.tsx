@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: "#6366F1",
+    backgroundColor: "#A83FE7",
     justifyContent: "center",
     alignItems: "center",
   },
@@ -73,11 +73,13 @@ const styles = StyleSheet.create({
     borderRadius: 16,
   },
   userBubble: {
-    backgroundColor: "#6366F1",
+    backgroundColor: "#A83FE7",
     borderBottomRightRadius: 4,
   },
   assistantBubble: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#16102E",
+    borderWidth: 1,
+    borderColor: "#2D2053",
     borderBottomLeftRadius: 4,
   },
   message: {
@@ -88,7 +90,7 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
   },
   assistantText: {
-    color: "#1E293B",
+    color: "#D5D0E7",
   },
 });
 

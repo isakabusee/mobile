@@ -63,13 +63,15 @@ const HabitCard: React.FC<HabitCardProps> = ({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#16102E",
     padding: 16,
-    borderRadius: 14,
+    borderRadius: 16,
     marginBottom: 12,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
+    borderWidth: 1,
+    borderColor: "#2D2053",
   },
   left: {
     flexDirection: "row",
@@ -79,7 +81,7 @@ const styles = StyleSheet.create({
   iconContainer: {
     width: 45,
     height: 45,
-    backgroundColor: "#EEF2FF",
+    backgroundColor: "#27184A",
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
@@ -90,11 +92,11 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 15,
     fontWeight: "600",
-    color: "#1E293B",
+    color: "#FFFFFF",
   },
   subtitle: {
     fontSize: 12,
-    color: "#94A3B8",
+    color: "#9C96B5",
     marginTop: 5,
     textTransform: "capitalize",
   },
@@ -103,13 +105,13 @@ const styles = StyleSheet.create({
     height: 28,
     borderRadius: 8,
     borderWidth: 1.5,
-    borderColor: "#CBD5E1",
+    borderColor: "#54466F",
     alignItems: "center",
     justifyContent: "center",
   },
   completed: {
-    backgroundColor: "#6366F1",
-    borderColor: "#6366F1",
+    backgroundColor: "#A83FE7",
+    borderColor: "#A83FE7",
   },
 });
 

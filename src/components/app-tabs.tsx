@@ -1,19 +1,15 @@
 import { NativeTabs } from 'expo-router/native-tabs';
-import { ActivityIndicator, StyleSheet, View, useColorScheme } from 'react-native';
-
-import { Colors } from '@/constants/theme';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useAuth } from '@/providers/AuthProvider';
 import AuthScreen from '@/screens/AuthScreen';
 
 export default function AppTabs() {
-  const scheme = useColorScheme();
-  const colors = Colors[scheme === 'dark' ? 'dark' : 'light'];
   const { token, isLoading } = useAuth();
 
   if (isLoading) {
     return (
       <View style={styles.loading}>
-        <ActivityIndicator color="#6366F1" />
+        <ActivityIndicator color="#B53EF1" />
       </View>
     );
   }
@@ -24,9 +20,9 @@ export default function AppTabs() {
 
   return (
     <NativeTabs
-      backgroundColor={colors.background}
-      indicatorColor={colors.backgroundElement}
-      labelStyle={{ selected: { color: colors.text } }}>
+      backgroundColor="#120D27"
+      indicatorColor="#3A205C"
+      labelStyle={{ selected: { color: "#C567F4" } }}>
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
@@ -49,7 +45,7 @@ export default function AppTabs() {
 const styles = StyleSheet.create({
   loading: {
     alignItems: 'center',
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#09051B',
     flex: 1,
     justifyContent: 'center',
   },

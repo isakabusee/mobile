@@ -46,19 +46,19 @@ const styles = StyleSheet.create({
   heading: {
     fontSize: 16,
     fontWeight: "700",
-    color: "#1E293B",
+    color: "#FFFFFF",
     marginBottom: 5,
   },
   prompt: {
     padding: 14,
     borderRadius: 12,
-    backgroundColor: "#EEF2FF",
+    backgroundColor: "#16102E",
     borderWidth: 1,
-    borderColor: "#C7D2FE",
+    borderColor: "#2D2053",
   },
   promptText: {
     fontSize: 13,
-    color: "#4338CA",
+    color: "#C567F4",
   },
 });
 

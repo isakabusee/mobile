@@ -152,6 +152,16 @@ const DashboardScreen: React.FC = () => {
   const progress = habits.length
     ? Math.round((completedHabits / habits.length) * 100)
     : 0;
+  const today = new Date();
+  const weekStart = new Date(today);
+  weekStart.setDate(today.getDate() - today.getDay() + 1);
+  const weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(
+    (label, index) => {
+      const date = new Date(weekStart);
+      date.setDate(weekStart.getDate() + index);
+      return { label, day: date.getDate(), current: date.toDateString() === today.toDateString() };
+    }
+  );
 
   return (
     <SafeAreaView style={styles.container}>
@@ -173,6 +183,22 @@ const DashboardScreen: React.FC = () => {
           >
             <Ionicons name="log-out-outline" size={24} color="#6366F1" />
           </TouchableOpacity>
+        </View>
+
+        <View style={styles.weekRow}>
+          {weekDays.map((item) => (
+            <View
+              key={item.label}
+              style={[styles.dayItem, item.current && styles.currentDay]}
+            >
+              <Text style={[styles.dayName, item.current && styles.currentDayText]}>
+                {item.label}
+              </Text>
+              <Text style={[styles.dayNumber, item.current && styles.currentDayText]}>
+                {item.day}
+              </Text>
+            </View>
+          ))}
         </View>
 
         <View style={styles.progressCard}>
@@ -271,98 +297,130 @@ const DashboardScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F8FAFC",
+    backgroundColor: "#09051B",
   },
   scrollContent: {
-    paddingBottom: 24,
+    paddingBottom: 110,
+    paddingHorizontal: 16,
   },
   header: {
-    padding: 20,
+    paddingTop: 12,
+    paddingBottom: 18,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
   },
   greeting: {
-    fontSize: 14,
-    color: "#64748B",
+    fontSize: 12,
+    color: "#9C96B5",
   },
   username: {
     fontSize: 25,
-    fontWeight: "700",
-    color: "#172033",
-    marginTop: 5,
+    fontWeight: "800",
+    color: "#FFFFFF",
+    marginTop: 3,
   },
   avatar: {
     width: 45,
     height: 45,
     borderRadius: 25,
-    backgroundColor: "#EEF2FF",
+    backgroundColor: "#21143F",
     alignItems: "center",
     justifyContent: "center",
+    borderWidth: 1,
+    borderColor: "#4B3672",
+  },
+  weekRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 14,
+  },
+  dayItem: {
+    width: 43,
+    height: 58,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 16,
+  },
+  currentDay: {
+    backgroundColor: "#A83FE7",
+  },
+  dayName: {
+    color: "#77718F",
+    fontSize: 10,
+    fontWeight: "700",
+  },
+  dayNumber: {
+    color: "#F4F1FA",
+    fontSize: 16,
+    fontWeight: "800",
+    marginTop: 5,
+  },
+  currentDayText: {
+    color: "#FFFFFF",
   },
   progressCard: {
-    backgroundColor: "#6366F1",
-    margin: 20,
-    marginTop: 5,
-    padding: 20,
-    borderRadius: 18,
+    backgroundColor: "#16102E",
+    padding: 18,
+    borderRadius: 22,
+    borderWidth: 1,
+    borderColor: "#2D2053",
+    marginBottom: 8,
   },
   progressTitle: {
-    color: "#FFFFFF",
-    fontSize: 15,
-    fontWeight: "600",
+    color: "#D5D0E7",
+    fontSize: 13,
+    fontWeight: "700",
   },
   progressValue: {
     fontSize: 35,
-    fontWeight: "700",
+    fontWeight: "800",
     color: "#FFFFFF",
-    marginVertical: 12,
+    marginVertical: 8,
   },
   progressBar: {
-    height: 9,
-    backgroundColor: "#A5B4FC",
-    borderRadius: 10,
+    height: 8,
+    backgroundColor: "#31264F",
+    borderRadius: 8,
     overflow: "hidden",
   },
   progressFill: {
     height: "100%",
-    backgroundColor: "#FFFFFF",
-    borderRadius: 10,
+    backgroundColor: "#B53EF1",
+    borderRadius: 8,
   },
   progressSubtitle: {
-    color: "#E0E7FF",
-    fontSize: 12,
-    marginTop: 10,
+    color: "#9C96B5",
+    fontSize: 11,
+    marginTop: 8,
   },
   loader: {
     marginTop: 16,
   },
   error: {
-    color: "#B91C1C",
+    color: "#FCA5A5",
     fontSize: 13,
     marginHorizontal: 20,
   },
   sectionHeader: {
-    marginHorizontal: 20,
-    marginTop: 20,
+    marginTop: 18,
     marginBottom: 12,
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: "700",
-    color: "#172033",
+    fontWeight: "800",
+    color: "#FFFFFF",
   },
   goalsHeader: {
     alignItems: "center",
     flexDirection: "row",
     justifyContent: "space-between",
-    marginHorizontal: 20,
-    marginTop: 20,
+    marginTop: 18,
     marginBottom: 12,
   },
   addGoalButton: {
     alignItems: "center",
-    backgroundColor: "#6366F1",
+    backgroundColor: "#A83FE7",
     borderRadius: 18,
     flexDirection: "row",
     gap: 4,
@@ -376,13 +434,13 @@ const styles = StyleSheet.create({
   },
   statsContainer: {
     flexDirection: "row",
-    marginHorizontal: 15,
+    marginHorizontal: -5,
   },
   content: {
-    marginHorizontal: 20,
+    marginHorizontal: 0,
   },
   emptyState: {
-    color: "#64748B",
+    color: "#9C96B5",
     fontSize: 13,
     paddingVertical: 8,
   },

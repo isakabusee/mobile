@@ -105,7 +105,7 @@ export function CustomTabList(props: TabListProps) {
 const styles = StyleSheet.create({
   loading: {
     alignItems: 'center',
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#09051B',
     flex: 1,
     justifyContent: 'center',
   },

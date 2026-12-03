@@ -48,10 +48,12 @@ const GoalCard: React.FC<GoalCardProps> = ({ goal }) => {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#16102E",
     padding: 16,
-    borderRadius: 14,
+    borderRadius: 16,
     marginBottom: 12,
+    borderWidth: 1,
+    borderColor: "#2D2053",
   },
   header: {
     flexDirection: "row",
@@ -61,32 +63,32 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 15,
     fontWeight: "700",
-    color: "#1E293B",
+    color: "#FFFFFF",
   },
   category: {
     fontSize: 12,
-    color: "#94A3B8",
+    color: "#9C96B5",
     marginTop: 5,
   },
   percentage: {
     fontSize: 16,
     fontWeight: "700",
-    color: "#6366F1",
+    color: "#C567F4",
   },
   progressBackground: {
     height: 8,
-    backgroundColor: "#E2E8F0",
+    backgroundColor: "#31264F",
     borderRadius: 10,
     overflow: "hidden",
   },
   progressFill: {
     height: "100%",
-    backgroundColor: "#6366F1",
+    backgroundColor: "#A83FE7",
     borderRadius: 10,
   },
   deadline: {
     fontSize: 11,
-    color: "#94A3B8",
+    color: "#9C96B5",
     marginTop: 10,
   },
 });

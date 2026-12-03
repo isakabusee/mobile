@@ -39,11 +39,12 @@ const StatCard: React.FC<StatCardProps> = ({
 const styles = StyleSheet.create({
   card: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#16102E",
     padding: 16,
-    borderRadius: 16,
+    borderRadius: 18,
     margin: 5,
-    elevation: 2,
+    borderWidth: 1,
+    borderColor: "#2D2053",
   },
   iconContainer: {
     width: 42,
@@ -55,18 +56,18 @@ const styles = StyleSheet.create({
   },
   value: {
     fontSize: 25,
-    fontWeight: "700",
-    color: "#172033",
+    fontWeight: "800",
+    color: "#FFFFFF",
   },
   title: {
     fontSize: 13,
     fontWeight: "600",
-    color: "#475569",
+    color: "#D5D0E7",
     marginTop: 4,
   },
   subtitle: {
     fontSize: 11,
-    color: "#94A3B8",
+    color: "#9C96B5",
     marginTop: 5,
   },
 });

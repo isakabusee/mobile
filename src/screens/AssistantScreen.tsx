@@ -138,19 +138,19 @@ export default function AssistantScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F8FAFC",
+    backgroundColor: "#09051B",
   },
   flex: {
     flex: 1,
   },
   header: {
     padding: 18,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#100A24",
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     borderBottomWidth: 1,
-    borderBottomColor: "#E2E8F0",
+    borderBottomColor: "#2D2053",
   },
   titleRow: {
     alignItems: "center",
@@ -159,7 +159,7 @@ const styles = StyleSheet.create({
   },
   titleIcon: {
     alignItems: "center",
-    backgroundColor: "#6366F1",
+    backgroundColor: "#A83FE7",
     borderRadius: 12,
     height: 38,
     justifyContent: "center",
@@ -168,17 +168,17 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: "700",
-    color: "#172033",
+    color: "#FFFFFF",
   },
   subtitle: {
     fontSize: 11,
-    color: "#64748B",
+    color: "#9C96B5",
     marginTop: 4,
   },
   coachBadge: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#EEF2FF",
+    backgroundColor: "#241843",
     padding: 8,
     borderRadius: 20,
     gap: 5,
@@ -191,7 +191,7 @@ const styles = StyleSheet.create({
   },
   coachBadgeText: {
     fontSize: 10,
-    color: "#4338CA",
+    color: "#C567F4",
   },
   messages: {
     flex: 1,
@@ -208,13 +208,13 @@ const styles = StyleSheet.create({
   welcomeTitle: {
     fontSize: 23,
     fontWeight: "700",
-    color: "#172033",
+    color: "#FFFFFF",
     marginBottom: 12,
   },
   welcomeText: {
     fontSize: 14,
     lineHeight: 22,
-    color: "#64748B",
+    color: "#9C96B5",
     marginBottom: 20,
   },
   loadingRow: {

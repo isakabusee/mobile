@@ -127,7 +127,7 @@ export default function AuthScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: "#F8FAFC",
+    backgroundColor: "#09051B",
   },
   keyboard: {
     flex: 1,
@@ -137,25 +137,27 @@ const styles = StyleSheet.create({
   card: {
     padding: 24,
     borderRadius: 20,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#16102E",
+    borderWidth: 1,
+    borderColor: "#2D2053",
     gap: 14,
   },
   title: {
-    color: "#172033",
+    color: "#FFFFFF",
     fontSize: 26,
     fontWeight: "700",
   },
   subtitle: {
-    color: "#64748B",
+    color: "#9C96B5",
     fontSize: 14,
     lineHeight: 20,
     marginBottom: 8,
   },
   input: {
-    borderColor: "#CBD5E1",
+    borderColor: "#54466F",
     borderWidth: 1,
     borderRadius: 10,
-    color: "#172033",
+    color: "#FFFFFF",
     paddingHorizontal: 14,
     paddingVertical: 12,
   },
@@ -165,7 +167,7 @@ const styles = StyleSheet.create({
   },
   submitButton: {
     alignItems: "center",
-    backgroundColor: "#6366F1",
+    backgroundColor: "#A83FE7",
     borderRadius: 10,
     justifyContent: "center",
     minHeight: 48,
@@ -184,7 +186,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   switchText: {
-    color: "#4F46E5",
+    color: "#C567F4",
     fontSize: 13,
     fontWeight: "600",
   },
